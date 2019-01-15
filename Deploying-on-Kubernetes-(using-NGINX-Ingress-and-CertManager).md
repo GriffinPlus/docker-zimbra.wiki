@@ -808,7 +808,7 @@ Select, or 'r' for previous menu [r]
 
 **Menu 8: zimbra-proxy**
 
-The Zimbra container is about to run on Kubernetes using the NGINX ingress controller putting a reverse-proxy in front of *zimbra-store*, respectively the web service part of it.  You should disable Zimbra's own NGINX HTTP[S] proxy in this menu, because running two reverse proxys in a line causes redirection loops. The NGINX ingress will directly proxy to the the *Jetty* web services. Furthermore you should disable *strict server name enforcement* to allow the web service to be accessed without restricting the server name to configured virtual domains.
+The Zimbra container is about to run on Kubernetes using the NGINX ingress controller putting a reverse-proxy in front of *zimbra-store*, respectively the web service part of it.  You should disable Zimbra's own NGINX HTTP[S] proxy in this menu, because running two reverse proxys in a line causes redirection loops. The NGINX ingress will directly proxy requests to the *Jetty* web service. Furthermore you should disable *strict server name enforcement* to allow the web service to be accessed without restricting the server name to configured virtual domains.
 
 This step should be done **before** configuring the *zimbra-store* as disabling the proxy influences the web service settings. 
 
@@ -905,12 +905,12 @@ Setting Postfix password...done.
 Setting amavis password...done.
 Setting nginx password...done.
 Setting BES searcher password...done.
-Creating server entry for zimbra.my-company.com...done.
+Creating server entry for zimbra.my-domain.com...done.
 Setting Zimbra IP Mode...done.
 Saving CA in ldap...done.
 Saving SSL Certificate in ldap...done.
 Setting spell check URL...done.
-Setting service ports on zimbra.my-company.com...done.
+Setting service ports on zimbra.my-domain.com...done.
 Setting zimbraFeatureTasksEnabled=TRUE...done.
 Setting zimbraFeatureBriefcasesEnabled=TRUE...done.
 Checking current setting of zimbraReverseProxyAvailableLookupTargets
@@ -919,7 +919,7 @@ Searching LDAP for reverseProxyLookupTargets...done.
 Adding zimbra.my-domain.com to zimbraReverseProxyAvailableLookupTargets
 Updating zimbraLDAPSchemaVersion to version '1537783098'
 Setting TimeZone Preference...done.
-Disabling strict server name enforcement on zimbra.my-company.com...done.
+Disabling strict server name enforcement on zimbra.my-domain.com...done.
 Initializing mta config...done.
 Setting services on zimbra.my-domain.com...done.
 Adding zimbra.my-domain.com to zimbraMailHostPool in default COS...done.
