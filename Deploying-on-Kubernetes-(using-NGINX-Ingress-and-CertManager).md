@@ -189,7 +189,7 @@ spec:
             path: zimbra.crt
 ```
 
-The container requires some extra permissions to run properly. For details about this, please see the [documentation](https://github.com/GriffinPlus/docker-zimbra) of the Zimbra container. The environment variable `EXTERNAL_HOST_FQDN` must be set to the hostname of the Zimbra installation on the internet. It overrides the regular hostname of the container and is required when running on Kubernetes, since Kubernetes enforces a specific hostname format for containers and Zimbra needs the hostname the container the container will use on the internet. The environment variable `MAIL_DOMAINS` can contain a comma-separated list of additional domain names Zimbra will manage mail for. The domain of the hostname specified in the `EXTERNAL_HOST_FQDN` variable should not be listed in `MAIL_DOMAINS`. Both variables configure the internal split-horizon DNS server, so the Zimbra container has an adjusted view of itself.
+The container requires some extra permissions to run properly. For details about this, please see the [documentation](https://github.com/GriffinPlus/docker-zimbra) of the Zimbra container. The environment variable `EXTERNAL_HOST_FQDN` must be set to the hostname of the Zimbra installation on the internet. It overrides the regular hostname of the container and is required when running on Kubernetes, since Kubernetes enforces a specific hostname format for containers and Zimbra needs the hostname the container will use on the internet. The environment variable `MAIL_DOMAINS` can contain a comma-separated list of additional domain names Zimbra will manage mail for. The domain of the hostname specified in the `EXTERNAL_HOST_FQDN` variable should not be listed in `MAIL_DOMAINS`. Both variables configure the internal split-horizon DNS server, so the Zimbra container has an adjusted view of itself.
 
 You can now kick off the deployment:
 
@@ -572,7 +572,7 @@ Installing:
 The system will be modified.  Continue? [N] Y
 ```
 
-After committing to continue there is no way back as the installation script modifies the system. If something goes wrong, it might leave the environment in an inconsistent state that could not be repaired by simply running the installer once again. In this case, simply shut the container down, clear the persistent volume and start over once again.
+After committing to continue there is no way back as the installation script modifies the system. If something goes wrong, it might leave the environment in an inconsistent state that can not be repaired by simply running the installer once again. In this case, simply shut the container down, clear the persistent volume and start over once again.
 
 The installer now tells what it is doing:
 
