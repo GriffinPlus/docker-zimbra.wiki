@@ -17,7 +17,7 @@ docker network create -d bridge \
 
 ## Step 2 - Create a Volume for the Zimbra Container
 
-The *zimbra* container installs a minimalistic Ubuntu 16.04 LTS and Zimbra onto a docker volume. You can create a named volume using the following command:
+The *zimbra* container installs a minimalistic Ubuntu 18.04 LTS and Zimbra onto a docker volume. You can create a named volume using the following command:
 
 ```
 docker volume create zimbra-data
